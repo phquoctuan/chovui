@@ -71,6 +71,7 @@ export const XSelectLookupInput: React.FC<XSelectLookupInputProps> = ({
   const inputRef = React.useRef<HTMLInputElement | null>(null);
   const shouldKeepFocusRef = React.useRef(false);
   const isSelectingRef = React.useRef(false);
+  const prevPropValueRef = React.useRef<string | number | null | undefined>(value);
   const fieldName = name || registration?.name || id;
 
   const [internalValue, setInternalValue] = React.useState<string | number | null>(
@@ -87,15 +88,19 @@ export const XSelectLookupInput: React.FC<XSelectLookupInputProps> = ({
     [listItems, internalValue],
   );
 
-  // Chỉ đồng bộ khi prop value thực sự thay đổi từ bên ngoài (tránh reset khi đang gõ allowCustomInput)
+  // Đồng bộ khi prop `value` từ bên ngoài thay đổi (hỗ trợ cả "", null, undefined)
   React.useEffect(() => {
-    if (value !== undefined && value !== internalValue) {
-      setInternalValue(value ?? null);
-      setIsSearching(false);
-      setSearchText("");
-      setNoMatchError(false);
+    if (value === prevPropValueRef.current) {
+      return;
     }
-  }, [value, internalValue]);
+    prevPropValueRef.current = value;
+
+    const normalizedPropValue = value ?? "";
+    setInternalValue(normalizedPropValue);
+    setIsSearching(false);
+    setSearchText("");
+    setNoMatchError(false);
+  }, [value]);
 
   const filteredItems = React.useMemo(() => {
     if (!isSearching || !searchText.trim()) {
@@ -152,16 +157,9 @@ export const XSelectLookupInput: React.FC<XSelectLookupInputProps> = ({
     const trimmed = searchText.trim();
     const hasNoMatch = trimmed.length > 0 && filteredItems.length === 0;
 
-    if (allowCustomInput) {
-      syncNoMatchFormError(false);
-      if (open && hasNoMatch) {
-        setOpen(false);
-      }
-    } else {
-      syncNoMatchFormError(hasNoMatch);
-      if (open && hasNoMatch) {
-        setOpen(false);
-      }
+    syncNoMatchFormError(hasNoMatch);
+    if (open && hasNoMatch) {
+      setOpen(false);
     }
 
     setHighlightedIndex(0);
@@ -171,10 +169,11 @@ export const XSelectLookupInput: React.FC<XSelectLookupInputProps> = ({
         inputRef.current?.focus();
       });
     }
-  }, [isSearching, searchText, filteredItems.length, allowCustomInput, open, syncNoMatchFormError]);
+  }, [isSearching, searchText, filteredItems.length, open, syncNoMatchFormError]);
 
   const hasValue =
-    (internalValue !== null && internalValue !== undefined && internalValue !== "") || searchText.length > 0;
+    (internalValue !== null && internalValue !== undefined && String(internalValue) !== "") ||
+    (isSearching && searchText.trim().length > 0);
 
   React.useEffect(() => {
     if (!open) return;

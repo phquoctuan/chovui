@@ -22,6 +22,7 @@ import {
 } from "@/lib/api/listings";
 
 import { type ListingCreateInput } from "@/lib/validations/listing/listing-base-schema";
+import { createDynamicListingResolver } from "@/lib/validations/listing/listing-templates-schema";
 import { getCreateListingSchema } from "@/lib/validations/listing/listing-templates-schema";
 import type { PendingListingImage } from "@/lib/types/pending-listing-image";
 import { ListingImageUploadCreate } from "@/components/listings/image_manage/listing-image-upload-create";
@@ -45,31 +46,6 @@ type CreateListingJobFormProps = {
   initialData?: Partial<ListingCreateInput>;
   initialListingId?: string | null;
 };
-export function createDynamicListingResolver(baseTemplate: string | null) {
-  return async (values: any, context: any, options: any) => {
-    // 1. Tự động tìm xem trong template hiện tại có field nào được đánh dấu watchTemplate không
-    const watchFieldName = findWatchTemplateFieldName(baseTemplate);
-    // 2. Nếu tìm thấy field đó, lấy giá trị mà người dùng đang chọn trong form `attributes`
-    // (Vì các field attributes thường được lưu trong object attributes, vd: values.attributes[watchFieldName])
-    let selectedSubTemplate = baseTemplate;
-    if (watchFieldName && values?.attributes && values.attributes[watchFieldName]) {
-      const subValue = values.attributes[watchFieldName];
-      // Ghép nối template gốc với giá trị mới chọn (tuỳ theo quy ước đặt tên template của bạn)
-      selectedSubTemplate = `${baseTemplate}_${subValue}`;
-    }
-
-    //Tìm trong custome schema xem có hay không
-    const customSchema = getAttributeCustomSchema(selectedSubTemplate);
-    if (customSchema) {
-      zodResolver(customSchema)(values, context, options);
-    }
-
-    // 3. Sinh schema động dựa trên template mới nhất đã được kích hoạt
-    const dynamicSchema = getCreateListingSchema(selectedSubTemplate);
-    // 4. Trả về kết quả validate
-    return zodResolver(dynamicSchema)(values, context, options);
-  };
-}
 
 export function getDefaultAttributesValues(templateName: string | null | undefined) {
   if (!templateName) return {};
@@ -92,7 +68,7 @@ export function getDefaultAttributesValues(templateName: string | null | undefin
   return defaultValues;
 }
 
-export function CreateListingJobForm({ initialData, initialListingId = null }: CreateListingJobForm) {
+export function CreateListingJobForm({ initialData, initialListingId = null }: CreateListingJobFormProps) {
   const [listingId, setListingId] = useState<string | null>(initialListingId);
   const [pendingImages, setPendingImages] = useState<PendingListingImage[]>([]);
   const [imageError, setImageError] = useState<string | null>(null);

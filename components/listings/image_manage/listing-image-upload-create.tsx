@@ -21,6 +21,7 @@ import {
 } from "@/const";
 
 type ListingImageUploadCreateProps = {
+  imageMaxFiles?: number,
   images: PendingListingImage[];
   onImagesChange: (images: PendingListingImage[]) => void;
   onRemoveImage?: (image: PendingListingImage) => void | Promise<void>;
@@ -30,6 +31,7 @@ type ListingImageUploadCreateProps = {
 };
 
 export function ListingImageUploadCreate({
+  imageMaxFiles = DEFAULT_LISTING_IMAGE_MAX_FILES,
   images,
   onImagesChange,
   onRemoveImage,
@@ -64,9 +66,9 @@ export function ListingImageUploadCreate({
 
       if (acceptedFiles.length === 0) return;
 
-      const remainingSlots = DEFAULT_LISTING_IMAGE_MAX_FILES - images.length;
+      const remainingSlots = imageMaxFiles - images.length;
       if (remainingSlots <= 0) {
-        toast.error(`Tối đa ${DEFAULT_LISTING_IMAGE_MAX_FILES} hình ảnh.`);
+        toast.error(`Tối đa ${imageMaxFiles} hình ảnh.`);
         return;
       }
 
@@ -109,7 +111,7 @@ export function ListingImageUploadCreate({
     multiple: true,
     maxSize: DEFAULT_LISTING_IMAGE_MAX_FILE_SIZE,
     accept: LISTING_IMAGE_ACCEPTED_TYPES,
-    maxFiles: DEFAULT_LISTING_IMAGE_MAX_FILES,
+    maxFiles: imageMaxFiles,
   });
 
   async function handleRemoveImage(image: PendingListingImage) {
@@ -176,7 +178,7 @@ export function ListingImageUploadCreate({
     onImagesChange(updatedImages);
   }
 
-  const canAddMore = images.length < DEFAULT_LISTING_IMAGE_MAX_FILES;
+  const canAddMore = images.length < imageMaxFiles;
 
   return (
     <div className="space-y-3">
@@ -342,7 +344,7 @@ function ListingImageUploadSortableItem({
             className="size-6"
             aria-label={`Xóa ảnh ${index + 1}`}
           >
-            <CircleX className="size-4 text-white bg-black rounded-full" />
+            <CircleX className="size-4 text-white bg-black rounded-full hover:text-red-500 hover:bg-white" />
           </Button>
         </div>
       )}

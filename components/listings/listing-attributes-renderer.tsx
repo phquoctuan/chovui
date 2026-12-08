@@ -8,21 +8,16 @@ import { XNumberInput } from "../xInput/XNumberInput";
 import { XSelectInput } from "../xInput/XSelectInput";
 import { XSelectLookupInput } from "../xInput/XSelectLookupInput";
 import { XButtonGroupInput } from "../xInput/XButtonGroupInput";
-import { Field, FieldLabel, FieldError } from "@/components/ui/field";
 import { findWatchTemplateFieldName } from "@/lib/validations/listing/form-template-schema/template-map";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
 import { CUSTOM_ATT_TEMPLATES_COMPONENTS } from "@/components/listings/templates/create/attributes-templates";
+
 type AttributesRendererProps = {
   templateName: string | null;
   form: UseFormReturn<any>;
 };
-interface ListingAttributesRendererProps {
-  templateName: string | null;
-  form: any;
-  watchField?: string; // Tên field quyết định template
-}
 
 export function ListingAttributesRenderer({ templateName, form }: AttributesRendererProps) {
   const template = templateName ?? "default";
@@ -38,11 +33,15 @@ export function ListingAttributesRenderer({ templateName, form }: AttributesRend
 
   // 3. Xác định template thực tế để render giao diện
   const activeTemplate = subTypeSelected ? `${template}_${subTypeSelected}` : template;
+  console.log("Attributes activeTemplate:", activeTemplate);
 
   const CustomTemplateComponent = CUSTOM_ATT_TEMPLATES_COMPONENTS[activeTemplate];
 
   const templateSchema =
     CATEGORY_TEMPLATES[activeTemplate] || CATEGORY_TEMPLATES[template] || CATEGORY_TEMPLATES.default;
+
+  // Lưu activeTemplate lần trước để biết khi nào đổi TEMPLATE CON
+  const prevActiveTemplateRef = useRef<string | null>(null);
 
   // Chuẩn hóa sections cho nhánh templateSchema
   const sections = useMemo(() => {
@@ -65,56 +64,85 @@ export function ListingAttributesRenderer({ templateName, form }: AttributesRend
     return [];
   }, [CustomTemplateComponent, templateSchema]);
 
-  // Lấy toàn bộ tên field có trong đợt render của templateSchema
-  const activeFieldNames = useMemo(() => {
+  // Lấy danh sách field hợp lệ và danh sách field có reset: true
+  const { activeFieldNames, resetFieldNames } = useMemo(() => {
     const names: string[] = [];
+    const resets: string[] = [];
+
     for (const section of sections) {
       for (const field of section.fields ?? []) {
-        if (field?.name) {
-          names.push(field.name);
+        if (!field?.name) continue;
+        names.push(field.name);
+        if (field.reset) {
+          resets.push(field.name);
         }
       }
     }
+
     if (watchFieldName && !names.includes(watchFieldName)) {
       names.unshift(watchFieldName);
     }
-    return names;
+
+    return {
+      activeFieldNames: names,
+      resetFieldNames: resets,
+    };
   }, [sections, watchFieldName]);
 
   const activeFieldsKey = activeFieldNames.join("\u0000");
+  const resetFieldsKey = resetFieldNames.join("\u0000");
 
-  // Chỉ chạy khi KHÔNG dùng CustomTemplateComponent (dùng templateSchema)
+  // Đồng bộ form.attributes:
+  // - Giữ key thuộc đợt render hiện tại
+  // - Xóa key không còn xuất hiện trong đợt render hiện tại
+  // - Khi đổi TEMPLATE CON (activeTemplate thay đổi), xóa hẳn key có reset: true dù vẫn nằm trong đợt render hiện tại
   useEffect(() => {
-    if (CustomTemplateComponent) return;
+    if (CustomTemplateComponent) {
+      prevActiveTemplateRef.current = activeTemplate;
+      return;
+    }
+
+    const isSubTemplateChanged =
+      prevActiveTemplateRef.current !== null && prevActiveTemplateRef.current !== activeTemplate;
+
+    prevActiveTemplateRef.current = activeTemplate;
 
     const currentAttributes = (form.getValues("attributes") ?? {}) as Record<string, unknown>;
     const activeSet = new Set<string>(activeFieldNames);
+    const resetSet = new Set<string>(isSubTemplateChanged ? resetFieldNames : []);
 
     const nextAttributes: Record<string, unknown> = {};
-    let hasObsoleteKeys = false;
+    let shouldUpdateForm = false;
 
-    // Giữ giá trị cũ nếu key vẫn nằm trong đợt render hiện tại
+    // 1. Giữ giá trị cũ nếu key hợp lệ và KHÔNG nằm trong danh sách bị reset ở lần đổi template con này
     for (const key of activeFieldNames) {
+      if (resetSet.has(key)) {
+        if (Object.prototype.hasOwnProperty.call(currentAttributes, key)) {
+          shouldUpdateForm = true;
+        }
+        continue;
+      }
+
       if (Object.prototype.hasOwnProperty.call(currentAttributes, key)) {
         nextAttributes[key] = currentAttributes[key];
       }
     }
 
-    // Kiểm tra xem có key cũ nào không còn xuất hiện trong đợt render hiện tại không
+    // 2. Kiểm tra có key cũ nào không còn thuộc đợt render hiện tại không
     for (const existingKey of Object.keys(currentAttributes)) {
       if (!activeSet.has(existingKey)) {
-        hasObsoleteKeys = true;
+        shouldUpdateForm = true;
       }
     }
 
-    if (hasObsoleteKeys) {
+    if (shouldUpdateForm) {
       form.setValue("attributes", nextAttributes, {
         shouldDirty: true,
         shouldValidate: true,
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [CustomTemplateComponent, activeFieldsKey, form]);
+  }, [CustomTemplateComponent, activeTemplate, activeFieldsKey, resetFieldsKey, form]);
 
   // 4. Có CustomTemplateComponent thì trả về ngay, tự xử lý bên trong
   if (CustomTemplateComponent) {
@@ -137,7 +165,7 @@ export function ListingAttributesRenderer({ templateName, form }: AttributesRend
         >
           <h3 className="text-sm font-medium">{section.sectionTitle}</h3>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {section.fields.map((field) => {
               const fieldPath = `attributes.${field.name}`;
               const attributesErrors = form.formState.errors.attributes as Record<string, any> | undefined;
@@ -187,7 +215,7 @@ export function ListingAttributesRenderer({ templateName, form }: AttributesRend
                     label={field.label}
                     floatingLabel={field.label + ":"}
                     required={field.required}
-                    value={form.watch(fieldPath)}
+                    value={currentValue ?? ""}
                     error={error}
                     setError={form.setError}
                     listItems={field.options || []}

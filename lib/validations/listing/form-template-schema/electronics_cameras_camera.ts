@@ -1,4 +1,27 @@
-import { type CategoryTemplateConfig } from "./template-map";
+import { type CategoryTemplateConfig, type SelectOption } from "./template-map";
+import { ELECTRONICS_CONDITION_OPTIONS, ELECTRONICS_ORIGIN_OPTIONS, ELECTRONICS_WARRANTY_OPTIONS } from "./electronics";
+import { CAMERA_CLASSIFY_OPTIONS } from "./electronics_cameras";
+
+export const CAMERA_BRAND_OPTIONS: SelectOption[] = [
+  { label: "Canon", value: "canon" },
+  { label: "Fujifilm", value: "fujifilm" },
+  { label: "Sony", value: "sony" },
+  { label: "Nikon", value: "nikon" },
+  { label: "Olympus", value: "olympus" },
+  { label: "Lomography", value: "lomography" },
+  { label: "Panasonic", value: "panasonic" },
+  { label: "Ricoh", value: "ricoh" },
+  { label: "Pentax", value: "pentax" },
+  { label: "Leica", value: "leica" },
+  { label: "Samsung", value: "samsung" },
+  { label: "Kodak", value: "kodak" },
+  { label: "CLUBLU", value: "clublu" },
+  { label: "Insta360", value: "insta360" },
+  { label: "Polaroid", value: "polaroid" },
+  { label: "OM System", value: "om_system" },
+  { label: "Casio", value: "casio" },
+  { label: "Khác", value: "other" },
+];
 
 export const electronicsCamerasCameraAttributesSchema: CategoryTemplateConfig = {
   title: "Thông tin chi tiết",
@@ -8,11 +31,7 @@ export const electronicsCamerasCameraAttributesSchema: CategoryTemplateConfig = 
       label: "Tình trạng",
       type: "select",
       required: true,
-      options: [
-        { label: "Mới", value: "new" },
-        { label: "Đã sử dụng(chưa sửa chữa)", value: "used" },
-        { label: "Đã sử dụng(qua sửa chữa)", value: "refurbished" },
-      ],
+      options: ELECTRONICS_CONDITION_OPTIONS,
     },
     {
       name: "camera_classify",
@@ -21,38 +40,14 @@ export const electronicsCamerasCameraAttributesSchema: CategoryTemplateConfig = 
       type: "select",
       watchTemplate: true, // 👈 Đánh dấu field này là "công tắc" đổi schema
       //   defaultValue: "housing",
-      options: [
-        { label: "Máy ảnh", value: "camera" },
-        { label: "Máy Quay", value: "camcorder" },
-        { label: "Ống kính", value: "lens" },
-        { label: "Khác", value: "other" },
-      ],
+      options: CAMERA_CLASSIFY_OPTIONS,
     },
     {
       name: "camera_brand",
       label: "Hãng máy ảnh",
       type: "selectLookup",
       required: true,
-      options: [
-        { label: "Canon", value: "canon" },
-        { label: "Fujifilm", value: "fujifilm" },
-        { label: "Sony", value: "sony" },
-        { label: "Nikon", value: "nikon" },
-        { label: "Olympus", value: "olympus" },
-        { label: "Lomography", value: "lomography" },
-        { label: "Panasonic", value: "panasonic" },
-        { label: "Ricoh", value: "ricoh" },
-        { label: "Pentax", value: "pentax" },
-        { label: "Leica", value: "leica" },
-        { label: "Samsung", value: "samsung" },
-        { label: "Kodak", value: "kodak" },
-        { label: "CLUBLU", value: "clublu" },
-        { label: "Insta360", value: "insta360" },
-        { label: "Polaroid", value: "polaroid" },
-        { label: "OM System", value: "om_system" },
-        { label: "Casio", value: "casio" },
-        { label: "Khác", value: "other" },
-      ],
+      options: CAMERA_BRAND_OPTIONS,
     },
     {
       name: "origin",
@@ -60,34 +55,14 @@ export const electronicsCamerasCameraAttributesSchema: CategoryTemplateConfig = 
       type: "selectLookup",
       required: false,
       allowCustomInput: true,
-      options: [
-        { label: "Việt Nam", value: "vn" },
-        { label: "Ấn Độ", value: "in" },
-        { label: "Hàn Quốc", value: "kr" },
-        { label: "Thái Lan", value: "th" },
-        { label: "Nhật Bản", value: "jp" },
-        { label: "Trung Quốc", value: "cn" },
-        { label: "Mỹ", value: "us" },
-        { label: "Đức", value: "de" },
-        { label: "Đài Loan", value: "tw" },
-        { label: "Nước khác", value: "other" },
-      ],
+      options: ELECTRONICS_ORIGIN_OPTIONS,
     },
     {
       name: "warranty_policy",
       label: "Chính sách bảo hành",
       type: "select",
       required: false,
-      options: [
-        { label: "Hết bảo hành", value: "expired" },
-        { label: "1 tháng", value: "1_month" },
-        { label: "2 tháng", value: "2_months" },
-        { label: "3 tháng", value: "3_months" },
-        { label: "4-6 tháng", value: "4_to_6_months" },
-        { label: "7-12 tháng", value: "7_to_12_months" },
-        { label: ">12 tháng", value: "gt_12_months" },
-        { label: "Còn bảo hành", value: "active" },
-      ],
+      options: ELECTRONICS_WARRANTY_OPTIONS,
     },
   ],
 };

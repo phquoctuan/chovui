@@ -1,4 +1,5 @@
 import { type CategoryTemplateConfig } from "./template-map";
+import { REALESTATE_PROPERTYTYPE_OPTIONS } from "./real-estate_buy-sell";
 
 export const realEstateBuySellOfficesSchema: CategoryTemplateConfig = {
   title: "Thông tin bất động sản",
@@ -14,12 +15,7 @@ export const realEstateBuySellOfficesSchema: CategoryTemplateConfig = {
           type: "button-group",
           watchTemplate: true, // 👈 Đánh dấu field này là "công tắc" đổi schema
           defaultValue: "housing",
-          options: [
-            { label: "Nhà ở", value: "housing" },
-            { label: "Căn hộ/Chung cư", value: "apartments" },
-            { label: "Đất", value: "land" },
-            { label: "Văn phòng, Mặt bằng kinh doanh", value: "offices" },
-          ],
+          options: REALESTATE_PROPERTYTYPE_OPTIONS,
         },
       ],
     },

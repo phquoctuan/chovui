@@ -1,4 +1,26 @@
-import { type CategoryTemplateConfig } from "./template-map";
+import { type CategoryTemplateConfig, type SelectOption } from "./template-map";
+import { ELECTRONICS_CONDITION_OPTIONS, ELECTRONICS_ORIGIN_OPTIONS, ELECTRONICS_WARRANTY_OPTIONS } from "./electronics";
+import { TVSAUDIO_CLASSIFY_OPTIONS } from "./electronics_tvs-audio";
+
+export const AMPLIFIER_COMPANY_OPTIONS: SelectOption[] = [
+  { label: "Sansui", value: "sansui" },
+  { label: "Pioneer", value: "pioneer" },
+  { label: "Sony", value: "sony" },
+  { label: "Denon", value: "denon" },
+  { label: "Marantz", value: "marantz" },
+  { label: "Jarguar", value: "jarguar" },
+  { label: "Paramax", value: "paramax" },
+  { label: "Ariang", value: "ariang" },
+  { label: "Nanomax", value: "nanomax" },
+  { label: "Khác", value: "other" },
+];
+export const OUTPUT_POWER_OPTIONS: SelectOption[] = [
+  { label: "Dưới 100W", value: "lt_100w" },
+  { label: "101 - 300W", value: "101_to_300w" },
+  { label: "301 - 600W", value: "301_to_600w" },
+  { label: "601 - 1000W", value: "601_to_1000w" },
+  { label: "Trên 1000W", value: "gt_1000w" },
+];
 
 export const electronicsTvsAudioAmplifierAttributesSchema: CategoryTemplateConfig = {
   title: "Thông tin chi tiết Amp",
@@ -8,11 +30,7 @@ export const electronicsTvsAudioAmplifierAttributesSchema: CategoryTemplateConfi
       label: "Tình trạng",
       type: "select",
       required: true,
-      options: [
-        { label: "Mới", value: "new" },
-        { label: "Đã sử dụng(chưa sửa chữa)", value: "used" },
-        { label: "Đã sử dụng(qua sửa chữa)", value: "refurbished" },
-      ],
+      options: ELECTRONICS_CONDITION_OPTIONS,
     },
     {
       name: "tvsaudio_classify",
@@ -20,46 +38,21 @@ export const electronicsTvsAudioAmplifierAttributesSchema: CategoryTemplateConfi
       required: true,
       type: "select",
       watchTemplate: true, // 👈 Đánh dấu field này là "công tắc" đổi schema
-      options: [
-        { label: "Tivi", value: "tv" },
-        { label: "Loa", value: "speaker" },
-        { label: "Amply", value: "amplifier" },
-        { label: "Tai nghe", value: "headphone" },
-        { label: "Micro", value: "microphone" },
-        { label: "Karaoke", value: "karaoke" },
-        { label: "Khác", value: "other" },
-      ],
+      options: TVSAUDIO_CLASSIFY_OPTIONS,
     },
     {
       name: "amplifier_company",
       label: "Hãng",
       type: "selectLookup",
       required: false,
-      options: [
-        { label: "Sansui", value: "sansui" },
-        { label: "Pioneer", value: "pioneer" },
-        { label: "Sony", value: "sony" },
-        { label: "Denon", value: "denon" },
-        { label: "Marantz", value: "marantz" },
-        { label: "Jarguar", value: "jarguar" },
-        { label: "Paramax", value: "paramax" },
-        { label: "Ariang", value: "ariang" },
-        { label: "Nanomax", value: "nanomax" },
-        { label: "Khác", value: "other" },
-      ],
+      options: AMPLIFIER_COMPANY_OPTIONS,
     },
     {
       name: "output_power",
       label: "Công suất âm thanh",
       type: "select",
       required: false,
-      options: [
-        { label: "Dưới 100W", value: "lt_100w" },
-        { label: "101 - 300W", value: "101_to_300w" },
-        { label: "301 - 600W", value: "301_to_600w" },
-        { label: "601 - 1000W", value: "601_to_1000w" },
-        { label: "Trên 1000W", value: "gt_1000w" },
-      ],
+      options: OUTPUT_POWER_OPTIONS,
     },
     {
       name: "origin",
@@ -67,34 +60,14 @@ export const electronicsTvsAudioAmplifierAttributesSchema: CategoryTemplateConfi
       type: "selectLookup",
       required: false,
       allowCustomInput: true,
-      options: [
-        { label: "Việt Nam", value: "vn" },
-        { label: "Ấn Độ", value: "in" },
-        { label: "Hàn Quốc", value: "kr" },
-        { label: "Thái Lan", value: "th" },
-        { label: "Nhật Bản", value: "jp" },
-        { label: "Trung Quốc", value: "cn" },
-        { label: "Mỹ", value: "us" },
-        { label: "Đức", value: "de" },
-        { label: "Đài Loan", value: "tw" },
-        { label: "Nước khác", value: "other" },
-      ],
+      options: ELECTRONICS_ORIGIN_OPTIONS,
     },
     {
       name: "warranty_policy",
       label: "Chính sách bảo hành",
       type: "select",
       required: false,
-      options: [
-        { label: "Hết bảo hành", value: "expired" },
-        { label: "1 tháng", value: "1_month" },
-        { label: "2 tháng", value: "2_months" },
-        { label: "3 tháng", value: "3_months" },
-        { label: "4-6 tháng", value: "4_to_6_months" },
-        { label: "7-12 tháng", value: "7_to_12_months" },
-        { label: ">12 tháng", value: "gt_12_months" },
-        { label: "Còn bảo hành", value: "active" },
-      ],
+      options: ELECTRONICS_WARRANTY_OPTIONS,
     },
   ],
 };

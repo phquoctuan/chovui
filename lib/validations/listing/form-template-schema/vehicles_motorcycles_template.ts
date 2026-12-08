@@ -1,0 +1,12 @@
+//NOT USED: changed to custom template
+import { createMotorcyclesBrandSchema, MOTO_MODELS_BY_BRAND } from "./vehicles_motorcycles";
+
+export const vehicleMotorcyclesAnbicoAttributesSchema = createMotorcyclesBrandSchema(MOTO_MODELS_BY_BRAND.anbico);
+export const vehicleMotorcyclesApriliaAttributesSchema = createMotorcyclesBrandSchema(MOTO_MODELS_BY_BRAND.aprilia);
+export const vehicleMotorcyclesBajajAttributesSchema = createMotorcyclesBrandSchema(MOTO_MODELS_BY_BRAND.bajaj);
+export const vehicleMotorcyclesBenelliAttributesSchema = createMotorcyclesBrandSchema(MOTO_MODELS_BY_BRAND.benelli);
+export const vehicleMotorcyclesBetaAttributesSchema = createMotorcyclesBrandSchema(MOTO_MODELS_BY_BRAND.beta);
+export const vehicleMotorcyclesBimotaAttributesSchema = createMotorcyclesBrandSchema(MOTO_MODELS_BY_BRAND.bimota);
+export const vehicleMotorcyclesBmwMotorradAttributesSchema = createMotorcyclesBrandSchema(MOTO_MODELS_BY_BRAND.bmw_motorrad);
+export const vehicleMotorcyclesBrixtonAttributesSchema = createMotorcyclesBrandSchema(MOTO_MODELS_BY_BRAND.brixton);
+

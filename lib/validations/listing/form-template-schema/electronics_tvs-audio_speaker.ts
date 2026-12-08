@@ -1,41 +1,8 @@
-import { type CategoryTemplateConfig } from "./template-map";
+import { type CategoryTemplateConfig, type SelectOption } from "./template-map";
+import { ELECTRONICS_CONDITION_OPTIONS, ELECTRONICS_ORIGIN_OPTIONS, ELECTRONICS_WARRANTY_OPTIONS } from "./electronics";
+import { TVSAUDIO_CLASSIFY_OPTIONS } from "./electronics_tvs-audio";
 
-export const electronicsTvsAudioSpeakerAttributesSchema: CategoryTemplateConfig = {
-  title: "Thông tin chi tiết Speaker",
-  fields: [
-    {
-      name: "condition",
-      label: "Tình trạng",
-      type: "select",
-      required: true,
-      options: [
-        { label: "Mới", value: "new" },
-        { label: "Đã sử dụng(chưa sửa chữa)", value: "used" },
-        { label: "Đã sử dụng(qua sửa chữa)", value: "refurbished" },
-      ],
-    },
-    {
-      name: "tvsaudio_classify",
-      label: "Thiết bị",
-      required: true,
-      type: "select",
-      watchTemplate: true, // 👈 Đánh dấu field này là "công tắc" đổi schema
-      options: [
-        { label: "Tivi", value: "tv" },
-        { label: "Loa", value: "speaker" },
-        { label: "Amply", value: "amplifier" },
-        { label: "Tai nghe", value: "headphone" },
-        { label: "Micro", value: "microphone" },
-        { label: "Karaoke", value: "karaoke" },
-        { label: "Khác", value: "other" },
-      ],
-    },
-    {
-      name: "speaker_company",
-      label: "Hãng",
-      type: "selectLookup",
-      required: false,
-      options: [
+export const SPEAKER_COMPANY_OPTIONS: SelectOption[] = [
         { label: "Samsung", value: "samsung" },
         { label: "Sony", value: "sony" },
         { label: "Bose", value: "bose" },
@@ -50,34 +17,61 @@ export const electronicsTvsAudioSpeakerAttributesSchema: CategoryTemplateConfig 
         { label: "Tannoy", value: "tannoy" },
         { label: "Yamaha", value: "yamaha" },
         { label: "Khác", value: "other" },
-      ],
-    },
-    {
-      name: "speaker_type",
-      label: "Loại loa",
-      required: false,
-      type: "select",
-      options: [
+];
+export const SPEAKER_TYPE_OPTIONS: SelectOption[] = [
         { label: "Loa Bluetooth", value: "bluetooth_speaker" },
         { label: "Loa Vi Tính", value: "pc_speaker" },
         { label: "Loa Thùng", value: "cabinet_speaker" },
         { label: "Loa Hi-Fi, Loa Thanh", value: "hifi_soundbar" },
         { label: "Loa Kéo", value: "portable_speaker" },
         { label: "Khác", value: "other" },
-      ],
+];
+export const OUTPUT_POWER_OPTIONS: SelectOption[] = [
+        { label: "Dưới 100W", value: "lt_100w" },
+        { label: "101 - 300W", value: "101_to_300w" },
+        { label: "301 - 600W", value: "301_to_600w" },
+        { label: "601 - 1000W", value: "601_to_1000w" },
+        { label: "Trên 1000W", value: "gt_1000w" },
+];
+
+export const electronicsTvsAudioSpeakerAttributesSchema: CategoryTemplateConfig = {
+  title: "Thông tin chi tiết Speaker",
+  fields: [
+    {
+      name: "condition",
+      label: "Tình trạng",
+      type: "select",
+      required: true,
+      options: ELECTRONICS_CONDITION_OPTIONS,
+    },
+    {
+      name: "tvsaudio_classify",
+      label: "Thiết bị",
+      required: true,
+      type: "select",
+      watchTemplate: true, // 👈 Đánh dấu field này là "công tắc" đổi schema
+      options: TVSAUDIO_CLASSIFY_OPTIONS,
+    },
+    {
+      name: "speaker_company",
+      label: "Hãng",
+      type: "selectLookup",
+      required: false,
+      options: SPEAKER_COMPANY_OPTIONS,
+    },
+    {
+      name: "speaker_type",
+      label: "Loại loa",
+      required: false,
+      type: "select",
+      options: SPEAKER_TYPE_OPTIONS,
     },
     {
       name: "output_power",
       label: "Công suất",
       type: "select",
       required: false,
-      options: [
-        { label: "Dưới 100W", value: "lt_100w" },
-        { label: "101 - 300W", value: "101_to_300w" },
-        { label: "301 - 600W", value: "301_to_600w" },
-        { label: "601 - 1000W", value: "601_to_1000w" },
-        { label: "Trên 1000W", value: "gt_1000w" },
-      ],
+      options: OUTPUT_POWER_OPTIONS,
     },
     {
       name: "origin",
@@ -85,34 +79,14 @@ export const electronicsTvsAudioSpeakerAttributesSchema: CategoryTemplateConfig 
       type: "selectLookup",
       required: false,
       allowCustomInput: true,
-      options: [
-        { label: "Việt Nam", value: "vn" },
-        { label: "Ấn Độ", value: "in" },
-        { label: "Hàn Quốc", value: "kr" },
-        { label: "Thái Lan", value: "th" },
-        { label: "Nhật Bản", value: "jp" },
-        { label: "Trung Quốc", value: "cn" },
-        { label: "Mỹ", value: "us" },
-        { label: "Đức", value: "de" },
-        { label: "Đài Loan", value: "tw" },
-        { label: "Nước khác", value: "other" },
-      ],
+      options: ELECTRONICS_ORIGIN_OPTIONS,
     },
     {
       name: "warranty_policy",
       label: "Chính sách bảo hành",
       type: "select",
       required: false,
-      options: [
-        { label: "Hết bảo hành", value: "expired" },
-        { label: "1 tháng", value: "1_month" },
-        { label: "2 tháng", value: "2_months" },
-        { label: "3 tháng", value: "3_months" },
-        { label: "4-6 tháng", value: "4_to_6_months" },
-        { label: "7-12 tháng", value: "7_to_12_months" },
-        { label: ">12 tháng", value: "gt_12_months" },
-        { label: "Còn bảo hành", value: "active" },
-      ],
+      options: ELECTRONICS_WARRANTY_OPTIONS,
     },
   ],
 };

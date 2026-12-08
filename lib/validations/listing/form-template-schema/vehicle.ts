@@ -1,11 +1,180 @@
-import {type CategoryTemplateConfig} from "./template-map";
+import { type CategoryTemplateConfig, type SelectOption } from "./template-map";
 
-export const vehicleAttributesSchema : CategoryTemplateConfig = {
-    title: "Thông tin xe cộ",
-    fields: [
-      { name: "brand", label: "Hãng xe", type: "text", required: true, placeholder: "Ví dụ: Honda, Toyota..." },
-      { name: "model", label: "Dòng xe", type: "text", placeholder: "Ví dụ: SH 150i, Camry..." },
-      { name: "year", label: "Năm sản xuất", type: "number", placeholder: "Ví dụ: 2023", min: 1900, max: 2026 },
-      { name: "mileage", label: "Số km đã đi", type: "number", unit: "km", placeholder: "Ví dụ: 15000", min: 0 },
-    ],
+export const vehicleAttributesSchema: CategoryTemplateConfig = {
+  title: "Thông tin xe cộ",
+  fields: [
+    { name: "brand", label: "Hãng xe", type: "text", required: true, placeholder: "Ví dụ: Honda, Toyota..." },
+    { name: "model", label: "Dòng xe", type: "text", placeholder: "Ví dụ: SH 150i, Camry..." },
+    { name: "year", label: "Năm sản xuất", type: "number", placeholder: "Ví dụ: 2023", min: 1900, max: 2026 },
+    { name: "mileage", label: "Số km đã đi", type: "number", unit: "km", placeholder: "Ví dụ: 15000", min: 0 },
+  ],
+};
+
+export function getManufacturingYearOptions(
+  startYear = 1980,
+  currentYear: number = new Date().getFullYear(),
+): SelectOption[] {
+  const options: SelectOption[] = [];
+
+  for (let year = currentYear; year >= startYear; year--) {
+    const yearStr = String(year);
+    options.push({ label: yearStr, value: yearStr });
   }
+  options.push({
+    label: `trước năm ${startYear}`,
+    value: `bf_${startYear}`,
+  });
+  return options;
+}
+
+export const CAR_COMPANY_OPTIONS: SelectOption[] = [
+  { label: "Acura", value: "acura" },
+  { label: "Aion", value: "aion" },
+  { label: "Alfa Romeo", value: "alfa_romeo" },
+  { label: "Aston Martin", value: "aston_martin" },
+  { label: "Audi", value: "audi" },
+  { label: "Beijing (BAIC)", value: "baic" },
+  { label: "Bentley", value: "bentley" },
+  { label: "BMW", value: "bmw" },
+  { label: "Bugatti", value: "bugatti" },
+  { label: "Buick", value: "buick" },
+  { label: "BYD", value: "byd" },
+  { label: "Cadillac", value: "cadillac" },
+  { label: "Changan", value: "changan" },
+  { label: "Chery", value: "chery" },
+  { label: "Chevrolet", value: "chevrolet" },
+  { label: "Chrysler", value: "chrysler" },
+  { label: "Citroen", value: "citroen" },
+  { label: "Daewoo", value: "daewoo" },
+  { label: "Daihatsu", value: "daihatsu" },
+  { label: "Dodge", value: "dodge" },
+  { label: "Dongfeng", value: "dongfeng" },
+  { label: "Ferrari", value: "ferrari" },
+  { label: "Fiat", value: "fiat" },
+  { label: "Ford", value: "ford" },
+  { label: "GAC", value: "gac" },
+  { label: "Geely", value: "geely" },
+  { label: "Genesis", value: "genesis" },
+  { label: "GMC", value: "gmc" },
+  { label: "Haima", value: "haima" },
+  { label: "Haval", value: "haval" },
+  { label: "Honda", value: "honda" },
+  { label: "Hongqi", value: "hongqi" },
+  { label: "Hyundai", value: "hyundai" },
+  { label: "Infiniti", value: "infiniti" },
+  { label: "Isuzu", value: "isuzu" },
+  { label: "Jaecoo", value: "jaecoo" },
+  { label: "Jaguar", value: "jaguar" },
+  { label: "Jeep", value: "jeep" },
+  { label: "Kia", value: "kia" },
+  { label: "Lamborghini", value: "lamborghini" },
+  { label: "Land Rover", value: "land_rover" },
+  { label: "Lexus", value: "lexus" },
+  { label: "Lincoln", value: "lincoln" },
+  { label: "Lotus", value: "lotus" },
+  { label: "Lynk & Co", value: "lynk_and_co" },
+  { label: "Mahindra", value: "mahindra" },
+  { label: "Maserati", value: "maserati" },
+  { label: "Maybach", value: "maybach" },
+  { label: "Mazda", value: "mazda" },
+  { label: "McLaren", value: "mclaren" },
+  { label: "Mercedes-Benz", value: "mercedes_benz" },
+  { label: "MG", value: "mg" },
+  { label: "Mini", value: "mini" },
+  { label: "Mitsubishi", value: "mitsubishi" },
+  { label: "Nissan", value: "nissan" },
+  { label: "Omoda", value: "omoda" },
+  { label: "Opel", value: "opel" },
+  { label: "Pagani", value: "pagani" },
+  { label: "Perodua", value: "perodua" },
+  { label: "Peugeot", value: "peugeot" },
+  { label: "Polestar", value: "polestar" },
+  { label: "Porsche", value: "porsche" },
+  { label: "Proton", value: "proton" },
+  { label: "Ram", value: "ram" },
+  { label: "Renault", value: "renault" },
+  { label: "Rolls-Royce", value: "rolls_royce" },
+  { label: "Skoda", value: "skoda" },
+  { label: "Smart", value: "smart" },
+  { label: "SsangYong (KGM)", value: "ssangyong" },
+  { label: "Subaru", value: "subaru" },
+  { label: "Suzuki", value: "suzuki" },
+  { label: "Tank", value: "tank" },
+  { label: "Tata", value: "tata" },
+  { label: "Tesla", value: "tesla" },
+  { label: "Toyota", value: "toyota" },
+  { label: "VinFast", value: "vinfast" },
+  { label: "Volkswagen", value: "volkswagen" },
+  { label: "Volvo", value: "volvo" },
+  { label: "Wuling", value: "wuling" },
+  { label: "Zeekr", value: "zeekr" },
+  { label: "Zotye", value: "zotye" },
+  { label: "Hãng khác", value: "other" },
+];
+
+export const CAR_TRANSMISSION_OPTIONS: SelectOption[] = [
+  { label: "Số tự động", value: "automatic" },
+  { label: "Số sàn", value: "manual" },
+  { label: "Bán tự động", value: "semi-auto" },
+  { label: "Số vô cấp (CVT)", value: "cvt" },
+];
+export const CAR_FUEL_TYPE_OPTIONS: SelectOption[] = [
+  { label: "Xăng", value: "gasoline" },
+  { label: "Dầu (Diesel)", value: "diesel" },
+  { label: "Điện", value: "electric" },
+  { label: "Xăng lai điện (Hybrid)", value: "hybrid" },
+];
+export const CAR_ORIGIN_OPTIONS: SelectOption[] = [
+  { label: "Việt Nam", value: "vn" },
+  { label: "Ấn Độ", value: "in" },
+  { label: "Hàn Quốc", value: "kr" },
+  { label: "Thái Lan", value: "th" },
+  { label: "Nhật Bản", value: "jp" },
+  { label: "Trung Quốc", value: "cn" },
+  { label: "Mỹ", value: "us" },
+  { label: "Đức", value: "de" },
+  { label: "Đài Loan", value: "tw" },
+  { label: "Nước khác", value: "other" },
+];
+export const CAR_SEATS_OPTIONS: SelectOption[] = [
+  { label: "2", value: "2" },
+  { label: "4", value: "4" },
+  { label: "5", value: "5" },
+  { label: "6", value: "6" },
+  { label: "7", value: "7" },
+  { label: "8", value: "8" },
+  { label: "9", value: "9" },
+  { label: "10", value: "10" },
+  { label: "12", value: "12" },
+  { label: "14", value: "14" },
+  { label: "16", value: "16" },
+  { label: "Trên 16 chỗ", value: "over_16" },
+];
+export const CAR_BODY_TYPE_OPTIONS: SelectOption[] = [
+  { label: "Sedan", value: "sedan" },
+  { label: "SUV / CUV (Gầm cao)", value: "suv_crossover" },
+  { label: "Hatchback", value: "hatchback" },
+  { label: "MPV (Đa dụng)", value: "mpv" },
+  { label: "Bán tải (Pickup)", value: "pickup" },
+  { label: "Coupe (Thể thao)", value: "coupe" },
+  { label: "Minivan (MPV)", value: "minivan_mpv" },
+  { label: "Van", value: "van" },
+  { label: "Mui trần", value: "convertible" },
+  { label: "Khác", value: "other" },
+];
+export const CAR_COLOR_OPTIONS: SelectOption[] = [
+  { label: "Trắng", value: "white" },
+  { label: "Trắng ngọc trai", value: "pearl_white" },
+  { label: "Đen", value: "black" },
+  { label: "Bạc", value: "silver" },
+  { label: "Cam", value: "orange" },
+  { label: "Đỏ", value: "red" },
+  { label: "Xanh dương", value: "blue" },
+  { label: "Vàng", value: "yellow" },
+  { label: "Xanh lá", value: "green" },
+  { label: "Hồng", value: "pink" },
+  { label: "Xám", value: "gray" },
+  { label: "Nâu", value: "brown" },
+  { label: "Màu khác", value: "other" },
+];
+

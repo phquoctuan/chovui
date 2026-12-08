@@ -1,19 +1,22 @@
 import { z } from "zod";
 import { baseListingSchema } from "./listing-base-schema";
 import { CATEGORY_TEMPLATES } from "./form-template-schema/template-map";
-import { getAttributeCustomSchema } from "./form-custom-schema/custom-template-map";
+import { findWatchTemplateFieldName } from "@/lib/validations/listing/form-template-schema/template-map";
+import { getAttributeCustomSchema, getCustomCreateListingSchema } from "@/lib/validations/listing/form-custom-schema/custom-template-map";
+import { zodResolver } from "@hookform/resolvers/zod";
 
-// 2. HÀM TỰ ĐỘNG SINH ZOD SCHEMA HOẶC LẤY CUSTOM SCHEMA
+// 2. HÀM TỰ ĐỘNG SINH ZOD SCHEMA HOẶC //LẤY CUSTOM SCHEMA
 export function getAttributesSchema(templateName: string | null | undefined) {
   if (!templateName) return z.object({});
 
   // const template = templateName.split("/")[0] || templateName;
   const template = templateName;
 
-  const customSchema = getAttributeCustomSchema(template);
-  if (customSchema) {
-    return customSchema;
-  }
+  //?????
+  // const customSchema = getAttributeCustomSchema(template);
+  // if (customSchema) {
+  //   return customSchema;
+  // }
 
   const config = CATEGORY_TEMPLATES[template] || CATEGORY_TEMPLATES.default;
   
@@ -75,7 +78,7 @@ export function getAttributesSchema(templateName: string | null | undefined) {
     // ==========================================
     // 3. LOGIC CHO KIỂU SELECT, BOOLEAN, RADIO, BUTTON-GROUP
     // ==========================================
-    else if (field.type === "select" || field.type === "boolean" || field.type === "radio" || field.type === "button-group") {
+    else if (field.type === "select" || field.type === "selectLookup" || field.type === "boolean" || field.type === "radio" || field.type === "button-group") {
       if (!field.required) {
         shape[field.name] = z.any().optional().nullable();
       } else {
@@ -94,9 +97,42 @@ export function getAttributesSchema(templateName: string | null | undefined) {
 
 // 3. HÀM TÍCH HỢP VÀO HÀM TẠO LISTING SCHEMA TỔNG THỂ
 export function getCreateListingSchema(template: string | null | undefined) {
+  // console.log("YYYYYYYY");
   const specificAttributesSchema = getAttributesSchema(template);
 
   return baseListingSchema.extend({
     attributes: specificAttributesSchema,
   });
 }
+
+export function createDynamicListingResolver(baseTemplate: string | null) {
+  return async (values: any, context: any, options: any) => {
+    // 1. Tự động tìm xem trong template hiện tại có field nào được đánh dấu watchTemplate không
+    const watchFieldName = findWatchTemplateFieldName(baseTemplate);
+    // 2. Nếu tìm thấy field đó, lấy giá trị mà người dùng đang chọn trong form `attributes`
+    // (Vì các field attributes thường được lưu trong object attributes, vd: values.attributes[watchFieldName])
+    let selectedSubTemplate = baseTemplate;
+    if (watchFieldName && values?.attributes && values.attributes[watchFieldName]) {
+      const subValue = values.attributes[watchFieldName];
+      // Ghép nối template gốc với giá trị mới chọn (tuỳ theo quy ước đặt tên template của bạn)
+      selectedSubTemplate = `${baseTemplate}_${subValue}`;
+    }
+    console.log("selectedSubTemplate: ", selectedSubTemplate);
+    //Tìm trong custome schema xem có hay không
+    const customSchema = getCustomCreateListingSchema(selectedSubTemplate);
+    if (customSchema) {
+      console.log("customSchema: ", customSchema);
+      return zodResolver(customSchema)(values, context, options);
+    }
+    console.log("XXXXXXX");
+    // 3. Sinh schema động dựa trên template mới nhất đã được kích hoạt
+    const dynamicSchema = getCreateListingSchema(selectedSubTemplate);
+    // 4. Trả về kết quả validate
+    return zodResolver(dynamicSchema)(values, context, options);
+  };
+}
+
+// export const CONDITION_OPTIONS = [
+//   { label: "Mới", value: "new" },
+//   { label: "Đã sử dụng", value: "used" },
+// ];

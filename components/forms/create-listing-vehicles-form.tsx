@@ -22,7 +22,7 @@ import {
 } from "@/lib/api/listings";
 
 import { type ListingCreateInput } from "@/lib/validations/listing/listing-base-schema";
-import { getCreateListingSchema } from "@/lib/validations/listing/listing-templates-schema";
+import { createDynamicListingResolver } from "@/lib/validations/listing/listing-templates-schema";
 import type { PendingListingImage } from "@/lib/types/pending-listing-image";
 import { ListingImageUploadCreate } from "@/components/listings/image_manage/listing-image-upload-create";
 import { LISTING_IMAGE_RESIZE } from "@/const";
@@ -33,50 +33,34 @@ import { XTextareaInput } from "../xInput/XTextareaInput";
 // import { XCountrySelect } from "@/components/xInput/XCountrySelect";
 // import { XAddressInput } from "@/components/xInput/XAddressInput";
 import { XCategorySelect } from "@/components/xInput/XCategorySelect";
+import { XCategoryGroupsSelect } from "@/components/xInput/XCategoryGroupsSelect";
 import { XPriceInput } from "@/components/xInput/XPriceInput";
 import { XSelectAddressInput } from "@/components/xInput/XSelectAddressInput";
 import { SellerAddress } from "@/db/schema/index.js";
 import { ListingAttributesRenderer } from "@/components/listings/listing-attributes-renderer";
 import { findWatchTemplateFieldName } from "@/lib/validations/listing/form-template-schema/template-map";
-import { getAttributeCustomSchema } from "@/lib/validations/listing/form-custom-schema/custom-template-map";
+import {
+  getCustomCreateListingSchema,
+  hasCustomAttributesSchema,
+} from "@/lib/validations/listing/form-custom-schema/custom-template-map";
 import { CATEGORY_TEMPLATES } from "@/lib/validations/listing/form-template-schema/template-map";
+import { categories } from "../../db/schema/categories";
+import { Inter } from "next/font/google";
+import { VEHICLES_LISTING_IMAGE_MAX_FILES } from "@/const";
 
 type CreateListingVehiclesFormProps = {
   initialData?: Partial<ListingCreateInput>;
   initialListingId?: string | null;
 };
-export function createDynamicListingResolver(baseTemplate: string | null) {
-  return async (values: any, context: any, options: any) => {
-    // 1. Tự động tìm xem trong template hiện tại có field nào được đánh dấu watchTemplate không
-    const watchFieldName = findWatchTemplateFieldName(baseTemplate);
-    // 2. Nếu tìm thấy field đó, lấy giá trị mà người dùng đang chọn trong form `attributes`
-    // (Vì các field attributes thường được lưu trong object attributes, vd: values.attributes[watchFieldName])
-    let selectedSubTemplate = baseTemplate;
-    if (watchFieldName && values?.attributes && values.attributes[watchFieldName]) {
-      const subValue = values.attributes[watchFieldName];
-      // Ghép nối template gốc với giá trị mới chọn (tuỳ theo quy ước đặt tên template của bạn)
-      selectedSubTemplate = `${baseTemplate}_${subValue}`;
-    }
-
-    //Tìm trong custome schema xem có hay không
-    const customSchema = getAttributeCustomSchema(selectedSubTemplate);
-    if (customSchema) {
-      zodResolver(customSchema)(values, context, options);
-    }
-
-    // 3. Sinh schema động dựa trên template mới nhất đã được kích hoạt
-    const dynamicSchema = getCreateListingSchema(selectedSubTemplate);
-    // 4. Trả về kết quả validate
-    return zodResolver(dynamicSchema)(values, context, options);
-  };
-}
 
 export function getDefaultAttributesValues(templateName: string | null | undefined) {
   if (!templateName) return {};
-  //default value chỉ set bên template-schema, custom shcema không có
   const template = templateName;
-  const config = (CATEGORY_TEMPLATES[template] || CATEGORY_TEMPLATES.default) as any;
+  //default attributes value chỉ declare bên template-schema, custom shcema set bằng code
+  //kiểm tra nếu dùng custom schema thì return {};
+  if (hasCustomAttributesSchema(template)) return {};
 
+  const config = (CATEGORY_TEMPLATES[template] || CATEGORY_TEMPLATES.default) as any;
   // Lấy danh sách fields (hỗ trợ cả fields[] lẫn sections[])
   const fields = config.fields || config.sections?.flatMap((s: any) => s.fields) || [];
 
@@ -92,7 +76,10 @@ export function getDefaultAttributesValues(templateName: string | null | undefin
   return defaultValues;
 }
 
-export function CreateListingVehiclesForm({ initialData, initialListingId = null }: CreateListingVehiclesFormProps) {
+export function CreateListingVehiclesForm({
+  initialData,
+  initialListingId = null,
+}: CreateListingVehiclesFormProps) {
   const [listingId, setListingId] = useState<string | null>(initialListingId);
   const [pendingImages, setPendingImages] = useState<PendingListingImage[]>([]);
   const [imageError, setImageError] = useState<string | null>(null);
@@ -107,6 +94,8 @@ export function CreateListingVehiclesForm({ initialData, initialListingId = null
   const [defaultCountryCode, setdefaultCountryCode] = useState<string | undefined>(undefined);
   const queryClient = useQueryClient();
   const currentLocale = useLocale();
+  // const [categoryGroupId, setcategoryGroupId] = useState<number>(4);
+  const categoryGroups: number[] = [3];
 
   // Lấy schema động dựa theo template
   // const schema = getCreateListingSchema(currentTemplate);//ưu tiên tìm trong Custom Schema
@@ -128,7 +117,7 @@ export function CreateListingVehiclesForm({ initialData, initialListingId = null
       currencyCode: profile?.defaultCurrencyCode,
       // attributes: {},
       attributes: {
-        ...initialDefaultAttributes, // 👈 Đưa các giá trị mặc định vào đây
+        ...initialDefaultAttributes,
       },
       slug: "",
       ...(initialData || {}),
@@ -337,10 +326,11 @@ export function CreateListingVehiclesForm({ initialData, initialListingId = null
               {/* ================= IMAGES ================= */}
               <Field data-invalid={!!imageError}>
                 <FieldLabel className="gap-0">
-                  Hình ảnh (Tối đa 8 ảnh)<span className="text-red-400">*</span>
+                  Hình ảnh (Tối đa {`${VEHICLES_LISTING_IMAGE_MAX_FILES}`} ảnh)<span className="text-red-400">*</span>
                 </FieldLabel>
 
                 <ListingImageUploadCreate
+                  imageMaxFiles={VEHICLES_LISTING_IMAGE_MAX_FILES}
                   images={pendingImages}
                   onImagesChange={(newImages) => {
                     setPendingImages(newImages);
@@ -374,7 +364,7 @@ export function CreateListingVehiclesForm({ initialData, initialListingId = null
                 label="Mô tả chi tiết sản phẩm"
                 floatingLabel="Mô tả"
                 required
-                rows={3}
+                rows={6}
                 maxLength={1500}
                 description="Mô tả tối đa 1500 ký tự."
                 disabled={isBusy}
@@ -436,8 +426,10 @@ export function CreateListingVehiclesForm({ initialData, initialListingId = null
               />
 
               {/* ================= CATEGORY ID ================= */}
-              <XCategorySelect
+              <XCategoryGroupsSelect
                 id="categoryId"
+                groups={categoryGroups}
+                initGroupId={3}
                 label="Chọn danh mục"
                 locale={currentLocale}
                 floatingLabel="Danh mục:"
@@ -474,11 +466,12 @@ export function CreateListingVehiclesForm({ initialData, initialListingId = null
         <Card className="mt-2 pt-1 gap-1">
           <CardHeader className="">
             <CardTitle className="text-base font-semibold">
-              {!selectedCategoryId ? (
-                <span className="flex items-center gap-2">
-                  <List className="h-4 w-4 text-slate-800"></List>Thông tin chi tiết
-                </span>
-              ) : null // <span>Thông tin chi tiết theo danh mục</span>
+              {
+                !selectedCategoryId ? (
+                  <span className="flex items-center gap-2">
+                    <List className="h-4 w-4 text-slate-800"></List>Thông tin chi tiết
+                  </span>
+                ) : null // <span>Thông tin chi tiết theo danh mục</span>
               }
             </CardTitle>
           </CardHeader>

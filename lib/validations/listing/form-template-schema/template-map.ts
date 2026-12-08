@@ -6,6 +6,115 @@ import { realEstateBuySellApartmentsSchema } from "./real-estate_buy-sell_apartm
 import { realEstateBuySellLandSchema } from "./real-estate_buy-sell_land";
 import { realEstateBuySellOfficesSchema } from "./real-estate_buy-sell_offices";
 
+import { vehicleCarsAttributesSchema } from "./vehicles_cars";
+import {
+  vehicleCarsAcuraAttributesSchema,
+  vehicleCarsAionAttributesSchema,
+  vehicleCarsAlfaRomeoAttributesSchema,
+  vehicleCarsAstonMartinAttributesSchema,
+  vehicleCarsAudiAttributesSchema,
+  vehicleCarsBaicAttributesSchema,
+  vehicleCarsBentleyAttributesSchema,
+  vehicleCarsBmwAttributesSchema,
+  vehicleCarsBugattiAttributesSchema,
+  vehicleCarsBuickAttributesSchema,
+  vehicleCarsBydAttributesSchema,
+  vehicleCarsCadillacAttributesSchema,
+  vehicleCarsChanganAttributesSchema,
+  vehicleCarsCheryAttributesSchema,
+  vehicleCarsChevroletAttributesSchema,
+  vehicleCarsChryslerAttributesSchema,
+  vehicleCarsCitroenAttributesSchema,
+  vehicleCarsDaewooAttributesSchema,
+  vehicleCarsDaihatsuAttributesSchema,
+  vehicleCarsDodgeAttributesSchema,
+  vehicleCarsDongfengAttributesSchema,
+  vehicleCarsFerrariAttributesSchema,
+  vehicleCarsFiatAttributesSchema,
+  vehicleCarsFordAttributesSchema,
+  vehicleCarsGacAttributesSchema,
+  vehicleCarsGeelyAttributesSchema,
+  vehicleCarsGenesisAttributesSchema,
+  vehicleCarsGmcAttributesSchema,
+  vehicleCarsHaimaAttributesSchema,
+  vehicleCarsHavalAttributesSchema,
+  vehicleCarsHondaAttributesSchema,
+  vehicleCarsHongqiAttributesSchema,
+  vehicleCarsHyundaiAttributesSchema,
+  vehicleCarsInfinitiAttributesSchema,
+  vehicleCarsIsuzuAttributesSchema,
+  vehicleCarsJaecooAttributesSchema,
+  vehicleCarsJaguarAttributesSchema,
+  vehicleCarsJeepAttributesSchema,
+  vehicleCarsKiaAttributesSchema,
+  vehicleCarsLamborghiniAttributesSchema,
+  vehicleCarsLandRoverAttributesSchema,
+  vehicleCarsLexusAttributesSchema,
+  vehicleCarsLincolnAttributesSchema,
+  vehicleCarsLotusAttributesSchema,
+  vehicleCarsLynkAndCoAttributesSchema,
+  vehicleCarsMahindraAttributesSchema,
+  vehicleCarsMaseratiAttributesSchema,
+  vehicleCarsMaybachAttributesSchema,
+  vehicleCarsMazdaAttributesSchema,
+  vehicleCarsMclarenAttributesSchema,
+  vehicleCarsMercedesBenzAttributesSchema,
+  vehicleCarsMgAttributesSchema,
+  vehicleCarsMiniAttributesSchema,
+  vehicleCarsMitsubishiAttributesSchema,
+  vehicleCarsNissanAttributesSchema,
+  vehicleCarsOmodaAttributesSchema,
+  vehicleCarsOpelAttributesSchema,
+  vehicleCarsPaganiAttributesSchema,
+  vehicleCarsPeroduaAttributesSchema,
+  vehicleCarsPeugeotAttributesSchema,
+  vehicleCarsPolestarAttributesSchema,
+  vehicleCarsPorscheAttributesSchema,
+  vehicleCarsProtonAttributesSchema,
+  vehicleCarsRamAttributesSchema,
+  vehicleCarsRenaultAttributesSchema,
+  vehicleCarsRollsRoyceAttributesSchema,
+  vehicleCarsSkodaAttributesSchema,
+  vehicleCarsSmartAttributesSchema,
+  vehicleCarsSsangyongAttributesSchema,
+  vehicleCarsSubaruAttributesSchema,
+  vehicleCarsSuzukiAttributesSchema,
+  vehicleCarsTankAttributesSchema,
+  vehicleCarsTataAttributesSchema,
+  vehicleCarsTeslaAttributesSchema,
+  vehicleCarsToyotaAttributesSchema,
+  vehicleCarsVinfastAttributesSchema,
+  vehicleCarsVolkswagenAttributesSchema,
+  vehicleCarsVolvoAttributesSchema,
+  vehicleCarsWulingAttributesSchema,
+  vehicleCarsZeekrAttributesSchema,
+  vehicleCarsZotyeAttributesSchema,
+  vehicleCarsOtherAttributesSchema,
+} from "./vehicles_cars_template";
+
+import { vehicleMotorcyclesAttributesSchema } from "./vehicles_motorcycles";
+import {
+  vehicleMotorcyclesAnbicoAttributesSchema,
+  vehicleMotorcyclesApriliaAttributesSchema,
+  vehicleMotorcyclesBajajAttributesSchema,
+  vehicleMotorcyclesBenelliAttributesSchema,
+  vehicleMotorcyclesBetaAttributesSchema,
+  vehicleMotorcyclesBimotaAttributesSchema,
+  vehicleMotorcyclesBmwMotorradAttributesSchema,
+  vehicleMotorcyclesBrixtonAttributesSchema,
+} from "./vehicles_motorcycles_template";
+
+import { vehicleTrucksAttributesSchema } from "./vehicles_trucks";
+import { vehicleTrucksNewAttributesSchema } from "./vehicles_trucks_new";
+import { vehicleTrucksUsedAttributesSchema } from "./vehicles_trucks_used";
+import { vehicleBicyclesAttributesSchema } from "./vehicles_bicycles";
+import { vehicleBicyclesElectricAttributesSchema } from "./vehicles_bicycles_electric";
+import { vehicleBicyclesSportsAttributesSchema } from "./vehicles_bicycles_sports";
+import { vehicleBicyclesKidsAttributesSchema } from "./vehicles_bicycles_kids";
+import { vehicleBicyclesCityAttributesSchema } from "./vehicles_bicycles_city";
+import { vehicleBicyclesOtherAttributesSchema } from "./vehicles_bicycles_other";
+import { vehicleAccessoryAttributesSchema } from "./vehicles_accessories";
+
 import { electronicsMobileAttributesSchema } from "./electronics_mobile";
 import { electronicsTabletsAttributesSchema } from "./electronics_tablets";
 import { electronicsLaptopsAttributesSchema } from "./electronics_laptops";
@@ -24,23 +133,25 @@ import { electronicsTvsAudioMicrophoneAttributesSchema } from "./electronics_tvs
 import { electronicsTvsAudioKaraokeAttributesSchema } from "./electronics_tvs-audio_karaoke";
 
 import { electronicsWearableAttributesSchema } from "./electronics_wearable";
-import { electronicsWearableAmazfitAttributesSchema } from "./electronics_wearables_amazfit";
-import { electronicsWearableAppleAttributesSchema } from "./electronics_wearables_apple";
-import { electronicsWearableFitbitAttributesSchema } from "./electronics_wearables_fitbit";
-import { electronicsWearableGarminAttributesSchema } from "./electronics_wearables_garmin";
-import { electronicsWearableGoogleAttributesSchema } from "./electronics_wearables_google";
-import { electronicsWearableHonorAttributesSchema } from "./electronics_wearables_honor";
-import { electronicsWearableHuaweiAttributesSchema } from "./electronics_wearables_huawei";
-import { electronicsWearableMisfitAttributesSchema } from "./electronics_wearables_misfit";
-import { electronicsWearableOneplusAttributesSchema } from "./electronics_wearables_oneplus";
-import { electronicsWearableOppoAttributesSchema } from "./electronics_wearables_oppo";
-import { electronicsWearableRealmeAttributesSchema } from "./electronics_wearables_realme";
-import { electronicsWearableSamsungAttributesSchema } from "./electronics_wearables_samsung";
-import { electronicsWearableSonyAttributesSchema } from "./electronics_wearables_sony";
-import { electronicsWearableVivoAttributesSchema } from "./electronics_wearables_vivo";
-import { electronicsWearableXiaomiAttributesSchema } from "./electronics_wearables_xiaomi";
-import { electronicsWearableZteAttributesSchema } from "./electronics_wearables_zte";
-import { electronicsWearableOtherAttributesSchema } from "./electronics_wearables_other";
+import {
+  electronicsWearableAmazfitAttributesSchema,
+  electronicsWearableAppleAttributesSchema,
+  electronicsWearableFitbitAttributesSchema,
+  electronicsWearableGarminAttributesSchema,
+  electronicsWearableGoogleAttributesSchema,
+  electronicsWearableHonorAttributesSchema,
+  electronicsWearableHuaweiAttributesSchema,
+  electronicsWearableMisfitAttributesSchema,
+  electronicsWearableOneplusAttributesSchema,
+  electronicsWearableOppoAttributesSchema,
+  electronicsWearableRealmeAttributesSchema,
+  electronicsWearableSamsungAttributesSchema,
+  electronicsWearableSonyAttributesSchema,
+  electronicsWearableVivoAttributesSchema,
+  electronicsWearableXiaomiAttributesSchema,
+  electronicsWearableZteAttributesSchema,
+  electronicsWearableOtherAttributesSchema,
+} from "./electronics_wearables_template";
 
 import { electronicsAccessoriesAttributesSchema } from "./electronics_accessories";
 import { electronicsAccessoriesComputerAttributesSchema } from "./electronics_accessories_computer";
@@ -71,19 +182,20 @@ import { boolean } from "drizzle-orm/pg-core";
 //   title: string;
 //   fields: AttributeFieldConfig[];
 // };
-
+export type SelectOption = { label: string; value: string | number };
 export type AttributeFieldConfig = {
   name: string;
   label: string;
   type: "text" | "number" | "select" | "selectLookup" | "boolean" | "radio" | "button-group";
   required?: boolean;
   placeholder?: string;
-  options?: { label: string; value: string | number }[];
+  options?: SelectOption[];
   allowCustomInput?: boolean; //when selectLookup
   unit?: string;
   min?: number;
   max?: number;
   watchTemplate?: boolean; // 👉 THÊM THUỘC TÍNH NÀY ĐỂ ĐÁNH DẤU FIELD QUYẾT ĐỊNH TEMPLATE CON
+  reset?: boolean; // reset form value when change TEMPLATE CON
   defaultValue?: string | number | boolean;
 };
 
@@ -116,7 +228,7 @@ export function findWatchTemplateFieldName(templateName: string | null | undefin
   return targetField ? targetField.name : null;
 }
 
-// 1. NƠI DUY NHẤT KHAI BÁO CÁC TRƯỜNG DỮ LIỆU ĐỘNG CHO TỪNG TEMPLATE
+// 1. NƠI DUY NHẤT KHAI BÁO CÁC TRƯỜNG DỮ LIỆU ĐỘNG ATTRIBUTES CHO TỪNG TEMPLATE
 export const CATEGORY_TEMPLATES: Record<string, CategoryTemplateConfig> = {
   "real-estate": realEstateAttributesSchema,
   "real-estate_buy-sell": realEstateBuySellSchema, //root
@@ -128,12 +240,103 @@ export const CATEGORY_TEMPLATES: Record<string, CategoryTemplateConfig> = {
   // "real-estate_property-projects":
 
   // "vehicles": vehicleAttributesSchema,
-  vehicles_cars: vehicleAttributesSchema,
-  // "vehicles_motorcycles":
-  // "vehicles_trucks":
-  // "vehicles_bicycles":
-  // "vehicles_other":
-  // "vehicles_accessories":
+  vehicles_cars: vehicleCarsAttributesSchema,
+  vehicles_cars_acura: vehicleCarsAcuraAttributesSchema,
+  vehicles_cars_aion: vehicleCarsAionAttributesSchema,
+  vehicles_cars_alfa_romeo: vehicleCarsAlfaRomeoAttributesSchema,
+  vehicles_cars_aston_martin: vehicleCarsAstonMartinAttributesSchema,
+  vehicles_cars_audi: vehicleCarsAudiAttributesSchema,
+  vehicles_cars_baic: vehicleCarsBaicAttributesSchema,
+  vehicles_cars_bentley: vehicleCarsBentleyAttributesSchema,
+  vehicles_cars_bmw: vehicleCarsBmwAttributesSchema,
+  vehicles_cars_bugatti: vehicleCarsBugattiAttributesSchema,
+  vehicles_cars_buick: vehicleCarsBuickAttributesSchema,
+  vehicles_cars_byd: vehicleCarsBydAttributesSchema,
+  vehicles_cars_cadillac: vehicleCarsCadillacAttributesSchema,
+  vehicles_cars_changan: vehicleCarsChanganAttributesSchema,
+  vehicles_cars_chery: vehicleCarsCheryAttributesSchema,
+  vehicles_cars_chevrolet: vehicleCarsChevroletAttributesSchema,
+  vehicles_cars_chrysler: vehicleCarsChryslerAttributesSchema,
+  vehicles_cars_citroen: vehicleCarsCitroenAttributesSchema,
+  vehicles_cars_daewoo: vehicleCarsDaewooAttributesSchema,
+  vehicles_cars_daihatsu: vehicleCarsDaihatsuAttributesSchema,
+  vehicles_cars_dodge: vehicleCarsDodgeAttributesSchema,
+  vehicles_cars_dongfeng: vehicleCarsDongfengAttributesSchema,
+  vehicles_cars_ferrari: vehicleCarsFerrariAttributesSchema,
+  vehicles_cars_fiat: vehicleCarsFiatAttributesSchema,
+  vehicles_cars_ford: vehicleCarsFordAttributesSchema,
+  vehicles_cars_gac: vehicleCarsGacAttributesSchema,
+  vehicles_cars_geely: vehicleCarsGeelyAttributesSchema,
+  vehicles_cars_genesis: vehicleCarsGenesisAttributesSchema,
+  vehicles_cars_gmc: vehicleCarsGmcAttributesSchema,
+  vehicles_cars_haima: vehicleCarsHaimaAttributesSchema,
+  vehicles_cars_haval: vehicleCarsHavalAttributesSchema,
+  vehicles_cars_honda: vehicleCarsHondaAttributesSchema,
+  vehicles_cars_hongqi: vehicleCarsHongqiAttributesSchema,
+  vehicles_cars_hyundai: vehicleCarsHyundaiAttributesSchema,
+  vehicles_cars_infiniti: vehicleCarsInfinitiAttributesSchema,
+  vehicles_cars_isuzu: vehicleCarsIsuzuAttributesSchema,
+  vehicles_cars_jaecoo: vehicleCarsJaecooAttributesSchema,
+  vehicles_cars_jaguar: vehicleCarsJaguarAttributesSchema,
+  vehicles_cars_jeep: vehicleCarsJeepAttributesSchema,
+  vehicles_cars_kia: vehicleCarsKiaAttributesSchema,
+  vehicles_cars_lamborghini: vehicleCarsLamborghiniAttributesSchema,
+  vehicles_cars_land_rover: vehicleCarsLandRoverAttributesSchema,
+  vehicles_cars_lexus: vehicleCarsLexusAttributesSchema,
+  vehicles_cars_lincoln: vehicleCarsLincolnAttributesSchema,
+  vehicles_cars_lotus: vehicleCarsLotusAttributesSchema,
+  vehicles_cars_lynk_and_co: vehicleCarsLynkAndCoAttributesSchema,
+  vehicles_cars_mahindra: vehicleCarsMahindraAttributesSchema,
+  vehicles_cars_maserati: vehicleCarsMaseratiAttributesSchema,
+  vehicles_cars_maybach: vehicleCarsMaybachAttributesSchema,
+  vehicles_cars_mazda: vehicleCarsMazdaAttributesSchema,
+  vehicles_cars_mclaren: vehicleCarsMclarenAttributesSchema,
+  vehicles_cars_mercedes_benz: vehicleCarsMercedesBenzAttributesSchema,
+  vehicles_cars_mg: vehicleCarsMgAttributesSchema,
+  vehicles_cars_mini: vehicleCarsMiniAttributesSchema,
+  vehicles_cars_mitsubishi: vehicleCarsMitsubishiAttributesSchema,
+  vehicles_cars_nissan: vehicleCarsNissanAttributesSchema,
+  vehicles_cars_omoda: vehicleCarsOmodaAttributesSchema,
+  vehicles_cars_opel: vehicleCarsOpelAttributesSchema,
+  vehicles_cars_pagani: vehicleCarsPaganiAttributesSchema,
+  vehicles_cars_perodua: vehicleCarsPeroduaAttributesSchema,
+  vehicles_cars_peugeot: vehicleCarsPeugeotAttributesSchema,
+  vehicles_cars_polestar: vehicleCarsPolestarAttributesSchema,
+  vehicles_cars_porsche: vehicleCarsPorscheAttributesSchema,
+  vehicles_cars_proton: vehicleCarsProtonAttributesSchema,
+  vehicles_cars_ram: vehicleCarsRamAttributesSchema,
+  vehicles_cars_renault: vehicleCarsRenaultAttributesSchema,
+  vehicles_cars_rolls_royce: vehicleCarsRollsRoyceAttributesSchema,
+  vehicles_cars_skoda: vehicleCarsSkodaAttributesSchema,
+  vehicles_cars_smart: vehicleCarsSmartAttributesSchema,
+  vehicles_cars_ssangyong: vehicleCarsSsangyongAttributesSchema,
+  vehicles_cars_subaru: vehicleCarsSubaruAttributesSchema,
+  vehicles_cars_suzuki: vehicleCarsSuzukiAttributesSchema,
+  vehicles_cars_tank: vehicleCarsTankAttributesSchema,
+  vehicles_cars_tata: vehicleCarsTataAttributesSchema,
+  vehicles_cars_tesla: vehicleCarsTeslaAttributesSchema,
+  vehicles_cars_toyota: vehicleCarsToyotaAttributesSchema,
+  vehicles_cars_vinfast: vehicleCarsVinfastAttributesSchema,
+  vehicles_cars_volkswagen: vehicleCarsVolkswagenAttributesSchema,
+  vehicles_cars_volvo: vehicleCarsVolvoAttributesSchema,
+  vehicles_cars_wuling: vehicleCarsWulingAttributesSchema,
+  vehicles_cars_zeekr: vehicleCarsZeekrAttributesSchema,
+  vehicles_cars_zotye: vehicleCarsZotyeAttributesSchema,
+  vehicles_cars_other: vehicleCarsOtherAttributesSchema,
+
+  // vehicles_motorcycles: customschema,
+
+  vehicles_trucks: vehicleTrucksAttributesSchema,
+  vehicles_trucks_new: vehicleTrucksNewAttributesSchema,
+  vehicles_trucks_used: vehicleTrucksUsedAttributesSchema,
+  vehicles_bicycles: vehicleBicyclesAttributesSchema,
+  vehicles_bicycles_electric: vehicleBicyclesElectricAttributesSchema,
+  vehicles_bicycles_sports: vehicleBicyclesSportsAttributesSchema,
+  vehicles_bicycles_kids: vehicleBicyclesKidsAttributesSchema,
+  vehicles_bicycles_city: vehicleBicyclesCityAttributesSchema,
+  vehicles_bicycles_other: vehicleBicyclesOtherAttributesSchema,
+  // "vehicles_other": CUSTOM
+  "vehicles_accessories": vehicleAccessoryAttributesSchema,
 
   // "electronics":
   electronics_mobile: electronicsMobileAttributesSchema,
